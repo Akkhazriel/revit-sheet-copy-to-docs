@@ -5,7 +5,7 @@
 
 ## Возможности
 
-- Копирование листов из текущего документа в один или несколько **других открытых** документов. :contentReference[oaicite:5]{index=5}  
+- Копирование листов из текущего документа в один или несколько **других открытых** документов.
 - Опционально:
   - Параметры листа (только записываемые; с исключением системных/запрещённых). 
   - Основная надпись (TitleBlock): подобрать тип в целевом документе, при необходимости **скопировать тип** из источника. 
@@ -21,7 +21,7 @@
   - Спецификации (Schedules) на листе (копируется ViewSchedule и размещается ScheduleSheetInstance). 
   - Ревизии листа + синхронизация ревизионных облаков в скопированных видах (по геометрическому совпадению bbox-центров/размеров). 
 - Предпросмотр операций (без транзакций и без изменений в целевых документах). 
-- Логи результата копирования (успех/ошибка по листам и этапам). :contentReference[oaicite:14]{index=14}
+- Логи результата копирования (успех/ошибка по листам и этапам). 
 
 ## Как это выглядит в Revit
 
@@ -29,7 +29,7 @@
 
 - Tab: **Sheet Copy**
 - Panel: **Sheet Copy Tools**
-- Button: **Copy Sheets** :contentReference[oaicite:15]{index=15}
+- Button: **Copy Sheets** 
 
 Кнопка открывает UI-окно (в коде используется `SheetCopyToDocsWindow`) для:
 - выбора листов;
@@ -41,34 +41,33 @@
 ## Требования
 
 - Autodesk Revit (версия зависит от вашей сборки/SDK; код использует `Autodesk.Revit.DB` и стандартные API-классы Revit). 
-- .NET (зависит от версии Revit: для новых версий обычно .NET Framework 4.8 / .NET 6+ — уточняется под вашу конфигурацию проекта).
 
 ## Установка (типовой сценарий)
 
 1. Соберите проект в `Release`.
 2. Скопируйте `.dll`(и) плагина в папку аддинов Revit.
 3. Создайте `.addin` файл, который указывает на вашу сборку и:
-   - `FullClassName` для приложения Ribbon: `SheetCopyToDocs.Application.RibbonApp` :contentReference[oaicite:18]{index=18}
-   - `FullClassName` для команды: `SheetCopyToDocs.Application.SheetCopyToDocsCommand` :contentReference[oaicite:19]{index=19}
+   - `FullClassName` для приложения Ribbon: `SheetCopyToDocs.Application.RibbonApp` 
+   - `FullClassName` для команды: `SheetCopyToDocs.Application.SheetCopyToDocsCommand` 
 
 > Примечание: точный путь и формат `.addin` зависят от версии Revit и вашей структуры сборки.
 
 ## Использование
 
 1. Откройте исходный документ (в котором находятся листы).
-2. Откройте один или несколько целевых документов (Project-документы, не family). :contentReference[oaicite:20]{index=20}
-3. Ribbon → **Sheet Copy** → **Copy Sheets**. :contentReference[oaicite:21]{index=21}
+2. Откройте один или несколько целевых документов (Project-документы, не family). 
+3. Ribbon → **Sheet Copy** → **Copy Sheets**.
 4. В окне:
    - выберите листы;
    - выберите целевые документы;
    - настройте опции;
    - (опционально) выполните предпросмотр;
-   - нажмите OK для запуска копирования. :contentReference[oaicite:22]{index=22}
-5. Во время выполнения показывается окно прогресса (ProgressWindow). :contentReference[oaicite:23]{index=23}
+   - нажмите OK для запуска копирования. 
+5. Во время выполнения показывается окно прогресса (ProgressWindow). 
 
 ## Опции копирования
 
-Все опции находятся в `CopyOptions`: :contentReference[oaicite:24]{index=24}
+Все опции находятся в `CopyOptions`: 
 
 - `CopySheetParams` — копировать параметры листа (только записываемые; исключаются Sheet Number/Name и некоторые системные). 
 - `CopyTitleBlock` — копировать тип основной надписи (если нужного типа нет в целевом документе). 
@@ -95,7 +94,7 @@
 При копировании параметров исключаются системные/запрещённые параметры листа (например `SHEET_NUMBER`, `VIEW_NAME` и схожие по имени). 
 
 ### TitleBlock
-- На исходном листе должен быть TitleBlock, иначе операция листа упадёт с ошибкой. :contentReference[oaicite:40]{index=40}
+- На исходном листе должен быть TitleBlock, иначе операция листа упадёт с ошибкой. 
 - В целевом документе тип подбирается по ключу `FamilyName|TypeName`.
 - Если тип не найден:
   - при `CopyTitleBlock=true` — тип копируется из source в target,
@@ -105,7 +104,7 @@
 Для Drafting Views / Legends плагин:
 - копирует View (если ещё не копировался ранее в рамках одного target-документа),
 - создаёт Viewport на целевом листе в той же точке,
-- затем пытается сопоставить revision clouds в исходном/целевом виде по bbox-геометрии (центры/размеры с допуском 1 мм) и назначить соответствующую Revision. :contentReference[oaicite:42]{index=42}
+- затем пытается сопоставить revision clouds в исходном/целевом виде по bbox-геометрии (центры/размеры с допуском 1 мм) и назначить соответствующую Revision. 
 
 ### Транзакции
 - На каждый целевой документ открывается `TransactionGroup`.
@@ -114,25 +113,25 @@
 
 ## Ограничения
 
-- **Связанные документы (Revit Link) не поддерживаются** как target. :contentReference[oaicite:44]{index=44}
-- Целевые документы берутся только из **уже открытых** документов Revit. :contentReference[oaicite:45]{index=45}
+- **Связанные документы (Revit Link) не поддерживаются** как target.
+- Целевые документы берутся только из **уже открытых** документов Revit. 
 - Копируются только:
-  - Drafting Views и Legends (другие типы видов на листе игнорируются). :contentReference[oaicite:46]{index=46}
-  - PDF определяется эвристикой по имени типа/символа, содержащему `.pdf`. :contentReference[oaicite:47]{index=47}
-- Сопоставление ревизионных облаков зависит от геометрического совпадения; при расхождении количества/геометрии синхронизация может пропуститься. :contentReference[oaicite:48]{index=48}
+  - Drafting Views и Legends (другие типы видов на листе игнорируются). 
+  - PDF определяется эвристикой по имени типа/символа, содержащему `.pdf`.
+- Сопоставление ревизионных облаков зависит от геометрического совпадения; при расхождении количества/геометрии синхронизация может пропуститься.
 
 ## Структура кода (кратко)
 
 - `SheetCopyToDocs.Application`
-  - `RibbonApp` — добавляет вкладку/панель/кнопку в Ribbon. :contentReference[oaicite:49]{index=49}
-  - `SheetCopyToDocsCommand` — собирает данные, открывает UI, запускает workflow. :contentReference[oaicite:50]{index=50}
+  - `RibbonApp` — добавляет вкладку/панель/кнопку в Ribbon.
+  - `SheetCopyToDocsCommand` — собирает данные, открывает UI, запускает workflow.
 - `SheetCopyToDocs.Domain`
-  - `CopyResult`, `CopyLogEntry` — результаты и лог. :contentReference[oaicite:51]{index=51}
+  - `CopyResult`, `CopyLogEntry` — результаты и лог. 
   - `ICopyService`, `IPreviewService` — интерфейсы. 
   - `Models` — `CopyRequest`, `CopyOptions`, `PreviewResult` и модели предпросмотра. 
-  - `Rules.CopyRules` — правила уникализации номеров и фильтра параметров. :contentReference[oaicite:54]{index=54}
+  - `Rules.CopyRules` — правила уникализации номеров и фильтра параметров. 
 - `SheetCopyToDocs.Infrastructure.Revit`
-  - `CopyWorkflow` — реализация копирования и dry-run предпросмотра. :contentReference[oaicite:55]{index=55}
+  - `CopyWorkflow` — реализация копирования и dry-run предпросмотра. 
 
 ## Contributing
 
